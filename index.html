@@ -3,308 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f1923">
+<meta name="theme-color" content="#0F1010">
 <title>Salary Tracker (เงินเดือนของเรา)</title>
 <link rel="icon" href="logo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Kanit:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0f1923; --surface: #1a2d47; --surface2: #2a3f5f; --border: #2a3f5f;
-    --accent: #f59e0b; --accent2: #d97706;
-    --text: #e6edf3; --text2: #9ca3af; --text3: #4b5563;
-    --green: #10b981; --red: #ef4444; --tag-bg: #1a2d47;
-    --radius: 8px; --radius-lg: 12px;
-    --font: 'Sarabun', sans-serif; --mono: 'IBM Plex Mono', monospace;
-    --safe-top: env(safe-area-inset-top, 0); --safe-bottom: env(safe-area-inset-bottom, 0);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-  button, input { font-family: var(--font); }
+:root{color-scheme:light;
+--bg:#E8E6E1;--panel:#F1EFEB;--panel2:#FAF9F7;--ink:#121212;--body:#2B2B29;--mut:#6E6C67;--fog:#8C8A85;--line:rgba(18,18,18,.16);--line2:rgba(18,18,18,.08);
+--brass:#9C7A3C;--brass2:#B08A45;--steel:#0F1010;--green:#2E6B3E;--red:#A3362A;--wkend:rgba(18,18,18,.05);
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");--rust-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .25 0 0 0 0 .09 3.2 0 0 0 -1.45'/%3E%3C/filter%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .36 0 0 0 0 .13 4 0 0 0 -2.35'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23r)' opacity='.32'/%3E%3Crect width='520' height='520' filter='url(%23s)' opacity='.22'/%3E%3C/svg%3E");--rust-h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .25 0 0 0 0 .09 3.2 0 0 0 -1.45'/%3E%3C/filter%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .36 0 0 0 0 .13 4 0 0 0 -2.35'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23r)' opacity='.6'/%3E%3Crect width='520' height='520' filter='url(%23s)' opacity='.38'/%3E%3C/svg%3E");--bolt:radial-gradient(circle at 12px 12px,#9A948B 0 .8px,#57524C 1.6px,#2A2725 3px,#0B0B0B 3.9px,rgba(120,54,18,.55) 4.8px,transparent 8px),radial-gradient(circle at calc(100% - 12px) 12px,#9A948B 0 .8px,#57524C 1.6px,#2A2725 3px,#0B0B0B 3.9px,rgba(120,54,18,.55) 4.8px,transparent 8px),radial-gradient(circle at 12px calc(100% - 12px),#9A948B 0 .8px,#57524C 1.6px,#2A2725 3px,#0B0B0B 3.9px,rgba(120,54,18,.55) 4.8px,transparent 8px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#9A948B 0 .8px,#57524C 1.6px,#2A2725 3px,#0B0B0B 3.9px,rgba(120,54,18,.55) 4.8px,transparent 8px);
+--disp:"Big Shoulders Display","Kanit",sans-serif;--th:"Kanit",sans-serif;--mono:"JetBrains Mono","IBM Plex Sans Thai",monospace;
+--safe-top:env(safe-area-inset-top,0);--safe-bottom:env(safe-area-inset-bottom,0)}
+body.dk{color-scheme:dark;--bg:#191A1A;--panel:#181A1A;--panel2:#1F2121;--ink:#ECEAE5;--body:#C9C7C1;--mut:#8E8C86;--fog:#77756F;--line:rgba(236,234,229,.16);--line2:rgba(236,234,229,.07);
+--brass:#C9A25C;--brass2:#D4AE68;--green:#7DBF8E;--red:#E07A66;--wkend:rgba(0,0,0,.25)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg) var(--noise);color:var(--body);font:400 15px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column}
+button,input{font:inherit}
+b,strong{font-weight:600;color:var(--ink)}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:2px}
+.steelbox{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.6),inset 0 0 42px rgba(118,52,18,.5)}
 
-  /* Top bar */
-  .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 12px; padding: calc(10px + var(--safe-top)) 20px 10px; background: rgba(15,25,35,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  .logo-icon { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; image-rendering: -webkit-optimize-contrast; box-shadow: 0 0 0 2px rgba(245,158,11,0.35); }
-  .app-title { flex: 1; min-width: 0; }
-  .app-title .t1 { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .app-title .t2 { font-size: 10.5px; color: var(--text2); font-family: var(--mono); letter-spacing: 0.5px; }
-  .icon-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text2); height: 38px; padding: 0 12px; border-radius: var(--radius); cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: all 0.2s; white-space: nowrap; }
-  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--rust-l) 0 0/768px 384px,var(--steel);color:#ECEAE5;border-bottom:1px solid #2A2C2C;box-shadow:inset 0 -1px 0 rgba(0,0,0,.7),inset 0 -14px 22px rgba(118,52,18,.35);padding-top:var(--safe-top)}
+.hbar{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px);height:72px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;color:#ECEAE5;text-decoration:none;flex:1;min-width:0}
+.logo img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:#122F41;flex-shrink:0;box-shadow:0 0 0 1px rgba(212,174,104,.5)}
+.logo .bn{display:flex;flex-direction:column;line-height:1;min-width:0}
+.logo .bn b{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:.22em;color:#ECEAE5}
+.logo .bn small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#A9A7A1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:6px;align-items:center}
+.ibtn{height:36px;min-width:36px;padding:0 10px;border:1px solid #3A3C3C;background:transparent;color:#ECEAE5;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:var(--th);font-size:14px;transition:border-color .2s,color .2s}
+.ibtn:hover{border-color:var(--brass2);color:var(--brass2)}.ibtn svg{width:16px;height:16px}
 
-  .form-panel { display: flex; flex-direction: column; padding: 24px; gap: 16px; width: 100%; max-width: 960px; margin: 0 auto; flex: 1; }
-  .panel-title { font-size: 20px; font-weight: 700; color: var(--text); }
-  .panel-desc { font-size: 13px; color: var(--text2); margin-top: 4px; }
-  .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 24px; }
-  .section-card-title { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 14px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; }
-  .gen-btn { background: linear-gradient(90deg, var(--accent), var(--accent2)); border: none; border-radius: var(--radius); padding: 12px 24px; color: #0f1923; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; min-height: 44px; }
-  .gen-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245,158,11,0.3); }
-  .ghost-btn { background: transparent; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 18px; color: var(--text2); font-size: 13px; font-weight: 500; cursor: pointer; min-height: 42px; transition: all 0.2s; }
-  .ghost-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(245,158,11,0.04); }
-  .add-row-btn { background: transparent; border: 1px dashed var(--border); border-radius: var(--radius); padding: 10px 14px; color: var(--text3); font-size: 13px; cursor: pointer; width: 100%; transition: all 0.2s; min-height: 40px; margin-top: 4px; }
-  .add-row-btn:hover { border-color: var(--accent); color: var(--accent); }
+/* hero: cast-concrete wall */
+.hero{position:relative;padding:72px max(3vw,16px) 56px;overflow:hidden;
+ background:radial-gradient(circle,rgba(0,0,0,.28) 2.4px,rgba(255,255,255,.35) 3.2px,transparent 4px) 80px 60px/160px 120px,
+ linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px) -80px 0/480px 100%,linear-gradient(rgba(0,0,0,.08) 1px,transparent 1px) 0 -60px/100% 360px,
+ linear-gradient(180deg,rgba(255,255,255,.35),transparent 60%),var(--noise),#DAD7D0}
+body.dk .hero{background-color:#222424;background-image:radial-gradient(circle,rgba(0,0,0,.6) 2.4px,rgba(255,255,255,.06) 3.2px,transparent 4px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(180deg,rgba(255,255,255,.04),transparent 60%),var(--noise)}
+.hin{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.over{font-family:var(--mono);font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.hero h1{margin-top:10px;font-family:var(--disp);font-weight:800;font-size:clamp(64px,12vw,168px);line-height:.82;color:var(--ink);text-transform:uppercase;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.hero .thsub{font-family:var(--th);font-weight:600;font-size:clamp(26px,3.6vw,46px);color:var(--ink);margin-top:14px;line-height:1.1}
+.dim{margin-top:28px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;color:var(--mut);text-transform:uppercase}
+.dim:before,.dim:after{content:"";flex:1;height:1px;background:var(--ink);opacity:.5}
+.dim i{width:1px;height:14px;background:var(--ink);opacity:.6}
+.hnet{position:absolute;right:0;bottom:46px;text-align:right;font-family:var(--mono);font-size:11px;color:var(--mut);text-transform:uppercase}
+.hnet b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(40px,6vw,84px);line-height:.9;color:var(--brass);font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hnet{position:static;text-align:left;margin-top:22px}}
+.cross{position:absolute;width:13px;height:13px;opacity:.45;pointer-events:none}.cross:before,.cross:after{content:"";position:absolute;background:var(--ink)}.cross:before{left:6px;top:0;width:1px;height:13px}.cross:after{top:6px;left:0;height:1px;width:13px}
 
-  /* Modal */
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
-  .modal-overlay.show { display: flex; animation: fadeOverlay 0.2s ease; }
-  @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
-  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.5); animation: fadeUp 0.25s ease; }
-  .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-  .modal-title { font-size: 16px; font-weight: 700; color: var(--text); }
-  .modal-close { background: none; border: none; color: var(--text2); font-size: 24px; cursor: pointer; line-height: 1; }
-  .modal-close:hover { color: var(--red); }
-  .modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
-  .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+/* steel stat bar */
+.sbar{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 200px;max-width:1240px;margin:0 auto;width:calc(100% - 2*max(3vw,16px));color:#ECEAE5;
+ background:linear-gradient(90deg,rgba(15,16,16,.2),rgba(15,16,16,.82) 12%,rgba(15,16,16,.82) 80%,rgba(15,16,16,0)),var(--rust-h) -120px -40px/768px 384px,var(--steel);margin-top:-1px}
+.sbar>div,.sbar>button{padding:16px 20px;border-right:1px solid #2A2C2C}.sbar>*:last-child{border-right:0}
+.sbar>div{background-image:var(--bolt)}
+.sbar .l{font-family:var(--mono);font-size:10px;color:#8E8C86;text-transform:uppercase}
+.sbar .v{font-family:var(--th);font-weight:500;font-size:20px;line-height:1.3;color:#ECEAE5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.sbar .v.n{font-family:var(--disp);font-weight:800;font-size:26px}
+.sbar button{display:grid;place-items:center;background:var(--brass2);color:#0F1010;font-family:var(--th);font-weight:600;font-size:16px;border:0;cursor:pointer;transition:background .25s}.sbar button:hover{background:#E0BE7B}
+@media(max-width:860px){.sbar .v{font-size:17px;white-space:normal}.sbar{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar>*{border-bottom:1px solid #2A2C2C}.sbar button{grid-column:1/-1;min-height:56px}}
 
-  /* Toast */
-  .toast-container { position: fixed; bottom: calc(20px + var(--safe-bottom)); right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-  .toast { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; font-size: 13px; color: var(--text); max-width: 320px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); animation: slideIn 0.25s ease; pointer-events: auto; }
-  .toast.error { border-left-color: var(--red); }
-  .toast.success { border-left-color: var(--green); }
+main{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 8px;width:100%;flex:1}
+.sect{margin:80px 0 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:end}
+.sect small{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--brass);text-transform:uppercase;letter-spacing:.12em}
+.sect h2{font-family:var(--th);font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1;color:var(--ink)}
+.sect:after{content:"";height:1px;background:var(--line);margin-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px;position:relative}
+.card:before,.card:after{content:"";position:absolute;width:9px;height:9px;border-color:var(--ink);border-style:solid;opacity:.55}
+.card:before{left:-1px;top:-1px;border-width:1px 0 0 1px}.card:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+.kick2{font-family:var(--mono);font-size:11px;color:var(--brass);text-transform:uppercase;letter-spacing:.08em}
 
-  .company-footer { text-align: center; padding: 16px 16px calc(16px + var(--safe-bottom)); border-top: 1px solid var(--border); }
-  .company-footer .th-name { color: var(--text); font-weight: 600; font-size: 12px; }
-  .company-footer .en-name { color: var(--text2); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.5px; margin-top: 2px; }
+/* calendar */
+.ctool{display:flex;align-items:stretch;border:1px solid var(--line);max-width:max-content;margin-bottom:16px;background:var(--panel)}
+.ctool button{background:none;border:0;border-right:1px solid var(--line);color:var(--ink);padding:0 16px;min-height:46px;cursor:pointer;font-family:var(--th);font-size:14px;transition:background .2s,color .2s}
+.ctool button:last-child{border-right:0}.ctool button:hover{background:var(--ink);color:var(--bg)}
+.salary-month-label{display:grid;place-items:center;padding:0 22px;min-width:200px;font-family:var(--th);font-weight:600;font-size:18px;color:var(--ink);border-right:1px solid var(--line)}
+.salary-calendar{padding:0;border:1px solid var(--line);background:var(--line)}
+.salary-cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.salary-cal-weekdays>div{background:var(--steel);color:#8E8C86;text-align:center;font-family:var(--mono);font-size:11px;padding:8px 0;text-transform:uppercase}
+.salary-cal-weekdays>div:first-child,.salary-cal-weekdays>div:last-child{color:var(--brass2)}
+.salary-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.salary-day{background:var(--panel);min-height:92px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;position:relative;transition:background .2s}
+.salary-day:hover{background:var(--panel2)}
+.salary-day:hover:after{content:"+";position:absolute;right:8px;top:4px;font-family:var(--mono);color:var(--brass)}
+.salary-day.empty{background:var(--bg);cursor:default;pointer-events:none}
+.salary-day.weekend{background-color:var(--panel);background-image:linear-gradient(var(--wkend),var(--wkend))}
+.salary-day.has-entry{background-image:linear-gradient(180deg,rgba(176,138,69,.14),rgba(176,138,69,.04))}
+.salary-day.today{box-shadow:inset 0 0 0 2px var(--brass2)}
+.salary-day-num{font-family:var(--disp);font-weight:800;font-size:24px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.salary-day-num.weekend{color:var(--fog)}
+.salary-day-tags{display:flex;flex-wrap:wrap;gap:3px}
+.salary-day-tag{font-family:var(--th);font-size:11px;padding:1px 6px;line-height:1.5;white-space:nowrap}
+.salary-day-ot{align-self:flex-start;font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 6px;background:var(--ink);color:var(--brass2)}
+@media(max-width:640px){.salary-day{min-height:64px;padding:4px}.salary-day-num{font-size:17px}.salary-day-tag{font-size:9px;padding:0 3px}.salary-day-ot{font-size:8px;padding:0 3px}.salary-month-label{min-width:0;padding:0 10px;font-size:15px}.ctool button{padding:0 11px}}
 
-  @media (max-width: 768px) {
-    .topbar { padding-left: 14px; padding-right: 14px; }
-    .logo-icon { width: 52px; height: 52px; }
-    .app-title .t1 { font-size: 15px; white-space: normal; line-height: 1.25; }
-    .icon-btn .lbl { display: none; }
-    .form-panel { padding: 16px; gap: 12px; }
-    .section-card { padding: 16px; }
-    .panel-title { font-size: 17px; }
-  }
+/* summary */
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.salary-summary-title{font-family:var(--th);font-weight:600;font-size:20px;color:var(--ink);margin:6px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.salary-summary-group{padding:8px 0;border-top:1px solid var(--line2)}.salary-summary-group:first-child{border-top:0}
+.salary-summary-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px;color:var(--ink)}
+.salary-summary-row span:last-child{font-family:var(--disp);font-weight:700;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.salary-summary-row.indent{padding-left:18px;color:var(--mut);font-size:13px}.salary-summary-row.indent span:last-child{font-size:16px}
+.salary-summary-row.income span:last-child{color:var(--green)}.salary-summary-row.deduction span:last-child{color:var(--red)}
+.salary-summary-grand{margin:14px -24px -24px;padding:18px 24px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#ECEAE5;background:var(--rust-l) 0 0/768px 384px,var(--steel);box-shadow:inset 0 0 42px rgba(118,52,18,.5)}
+.salary-summary-grand span:first-child{font-family:var(--th);font-weight:600;font-size:18px}
+.salary-summary-grand span:last-child{font-family:var(--disp);font-weight:800;font-size:clamp(38px,5vw,56px);line-height:1;color:var(--brass2);font-variant-numeric:tabular-nums}
 
-  /* SALARY TRACKER (Calendar-based) */
-  /* Print-only company header (hidden on screen, shown on print) */
-  .salary-print-header { display: none; }
+/* signature */
+.signature-block{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.signature-block-title{font-family:var(--mono);font-size:10px;color:var(--mut);text-transform:uppercase}
+.signature-canvas-wrap{background:#fff;border:1px solid var(--line);position:relative;touch-action:none}
+.signature-canvas{display:block;width:100%;height:150px;cursor:crosshair;touch-action:none;user-select:none}
+.signature-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#bbb;font-family:var(--mono);font-size:11px;pointer-events:none}
+.signature-canvas-wrap.has-ink .signature-hint{display:none}
+.signature-actions{display:flex;gap:8px;align-items:center}
+.signature-role{font-family:var(--mono);font-size:10px;color:var(--fog)}
+.signature-name{font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:46px}
 
-  .salary-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-  .salary-month-label { font-size: 15px; font-weight: 700; color: var(--accent); font-family: var(--mono); padding: 0 16px; min-width: 180px; text-align: center; }
-  .salary-calendar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px; }
-  .salary-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; }
-  .salary-cal-weekdays > div { text-align: center; font-size: 10px; font-family: var(--mono); color: var(--text3); text-transform: uppercase; font-weight: 700; padding: 4px 0; letter-spacing: 0.5px; }
-  .salary-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-  .salary-day { background: var(--surface2); border: 1px solid transparent; border-radius: 6px; padding: 6px 4px; min-height: 68px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: all 0.12s; position: relative; }
-  .salary-day:hover { border-color: var(--accent); }
-  .salary-day.empty { background: transparent; cursor: default; pointer-events: none; }
-  .salary-day.today { border: 2px solid var(--accent); }
-  .salary-day.has-entry { background: rgba(232,168,56,0.06); }
-  .salary-day.weekend { background: rgba(0,0,0,0.15); }
-  .salary-day-num { font-size: 13px; font-weight: 600; color: var(--text); font-family: var(--mono); }
-  .salary-day-num.weekend { color: var(--text3); }
-  .salary-day-tags { display: flex; flex-wrap: wrap; gap: 2px; }
-  .salary-day-tag { font-size: 9px; padding: 1px 4px; border-radius: 3px; font-family: var(--mono); white-space: nowrap; line-height: 1.4; }
-  .salary-day-ot { font-size: 9px; padding: 1px 4px; border-radius: 3px; background: var(--red); color: #fff; font-family: var(--mono); font-weight: 700; align-self: flex-start; }
-  @media (max-width: 600px) {
-    .salary-day { min-height: 56px; padding: 4px 2px; }
-    .salary-day-num { font-size: 11px; }
-    .salary-day-tag, .salary-day-ot { font-size: 8px; padding: 0 3px; }
-  }
+/* buttons */
+.btn{font-family:var(--th);font-weight:500;font-size:15px;border:1px solid var(--ink);padding:0 20px;min-height:46px;cursor:pointer;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--brass2);border-color:var(--brass2);color:#0F1010}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{min-height:34px;font-size:13px;padding:0 12px}
 
-  /* Day-editor modal chips */
-  .salary-modal-section { margin-bottom: 18px; }
-  .salary-modal-label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 8px; font-family: var(--mono); }
-  .salary-site-chips, .salary-ot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .salary-chip { background: var(--tag-bg); border: 1px solid var(--border); color: var(--text2); padding: 8px 12px; border-radius: 18px; cursor: pointer; font-size: 13px; transition: all 0.12s; user-select: none; }
-  .salary-chip:hover { border-color: var(--accent); }
-  .salary-chip.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
-  .salary-chip-rate { opacity: 0.7; font-size: 11px; margin-left: 4px; font-family: var(--mono); }
-  .salary-chip.ot.active { background: var(--red); color: #fff; }
+/* shortcuts */
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2A2C2C;border-block:1px solid #2A2C2C}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.act{position:relative;min-height:190px;color:#ECEAE5;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:24px;border:0;text-align:left;cursor:pointer;
+ background:var(--bolt),linear-gradient(0deg,rgba(15,16,16,.85),rgba(15,16,16,.25) 70%),var(--rust-l) 0 0/768px 384px,var(--noise),var(--steel);transition:background-color .25s}
+.act:nth-child(2){background-position:0 0,0 0,0 0,0 0,0 0,-260px -140px,0 0,0 0}.act:nth-child(3){background-position:0 0,0 0,0 0,0 0,0 0,-90px -330px,0 0,0 0}.act:nth-child(4){background-position:0 0,0 0,0 0,0 0,0 0,-380px -60px,0 0,0 0}
+.act svg{position:absolute;left:24px;top:24px;width:40px;height:40px;stroke:var(--brass2);fill:none;stroke-width:1.2;transition:transform .4s}.act:hover svg{transform:translateX(4px)}
+.act b{font-family:var(--th);font-weight:600;font-size:20px;color:#ECEAE5}.act span{font-size:12px;color:#8E8C86}
 
-  /* Settings modal */
-  .salary-set-section { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-  .salary-set-section:last-child { border-bottom: none; }
-  .salary-set-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px; font-family: var(--mono); }
-  .salary-set-input { padding: 8px 12px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; font-size: 14px; width: 100%; max-width: 200px; font-family: var(--font); }
-  .salary-set-input:focus { outline: none; border-color: var(--accent); }
-  .salary-set-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
-  .salary-set-row input { flex: 1; min-width: 100px; padding: 6px 10px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 4px; font-size: 13px; font-family: var(--font); }
-  .salary-set-row input:focus { outline: none; border-color: var(--accent); }
-  .salary-set-row input[type="number"] { max-width: 120px; }
-  .salary-set-row .del-row-btn { width: 28px; height: 28px; border-radius: 4px; background: transparent; border: 1px solid var(--border); color: var(--text3); cursor: pointer; font-size: 14px; padding: 0; }
-  .salary-set-row .del-row-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+/* footer */
+footer{background:linear-gradient(180deg,rgba(15,16,16,.15),rgba(15,16,16,.55)),var(--rust-h) 0 -80px/768px 384px,var(--noise),var(--steel);color:#8E8C86;padding:56px max(3vw,16px) calc(32px + var(--safe-bottom));font-family:var(--mono);font-size:10px;text-transform:uppercase;overflow:hidden}
+footer>*{max-width:1240px;margin-left:auto;margin-right:auto}
+footer img{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#122F41;display:block}
+footer .fl{display:flex;align-items:baseline;gap:clamp(8px,1.6vw,22px);white-space:nowrap;font-family:var(--disp);font-weight:800;font-size:clamp(48px,10vw,140px);line-height:.85;letter-spacing:.04em;color:#ECEAE5;margin:18px auto 24px}
+footer .fl b{font:inherit;color:#ECEAE5}
+footer .fl small{font-family:var(--mono);font-weight:400;font-size:clamp(7.5px,1.4vw,18px);letter-spacing:.12em;color:#C9C7C1;line-height:1}
+footer .ln{padding-top:20px;border-top:1px solid #2A2C2C}
 
-  /* Summary block */
-  .salary-summary { background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius); padding: 16px; margin-top: 16px; }
-  .salary-summary-title { font-size: 12px; color: var(--accent); font-family: var(--mono); text-transform: uppercase; margin-bottom: 12px; font-weight: 700; letter-spacing: 0.5px; }
-  .salary-summary-row { display: flex; justify-content: space-between; padding: 4px 0; font-family: var(--mono); font-size: 13px; color: var(--text); }
-  .salary-summary-row.indent { padding-left: 16px; color: var(--text2); font-size: 12px; }
-  .salary-summary-row.income span:last-child { color: var(--green); }
-  .salary-summary-row.deduction span:last-child { color: var(--red); }
-  .salary-summary-group { padding: 6px 0; border-top: 1px dashed var(--border); margin-top: 6px; }
-  .salary-summary-group:first-child { border-top: none; margin-top: 0; }
-  .salary-summary-grand { display: flex; justify-content: space-between; padding: 12px 0 0; border-top: 2px solid var(--accent); margin-top: 8px; font-size: 20px; font-weight: 700; color: var(--accent); font-family: var(--mono); }
+/* modals */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,16,16,.72);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--panel);border:1px solid var(--line);width:100%;max-height:90vh;overflow:auto;position:relative;box-shadow:12px 24px 50px rgba(0,0,0,.35)}
+.modal:before,.modal:after{content:"";position:absolute;width:9px;height:9px;border-color:var(--ink);border-style:solid;opacity:.55}
+.modal:before{left:-1px;top:-1px;border-width:1px 0 0 1px}.modal:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;color:#ECEAE5;background:var(--rust-l) 0 0/768px 384px,var(--steel)}
+.modal-title{font-family:var(--th);font-weight:600;font-size:20px}
+.modal-close{background:none;border:1px solid #3A3C3C;color:#ECEAE5;width:34px;height:34px;font-size:20px;cursor:pointer}.modal-close:hover{border-color:var(--brass2);color:var(--brass2)}
+.modal-body{padding:22px;display:grid;gap:18px}
+.modal-footer{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.salary-modal-label,.salary-set-title{display:block;font-family:var(--mono);font-size:11px;color:var(--brass);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.salary-site-chips,.salary-ot-chips{display:flex;flex-wrap:wrap;gap:8px}
+.salary-chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 14px;cursor:pointer;font-family:var(--th);font-size:15px;transition:all .15s}
+.salary-chip:hover{border-color:var(--ink)}
+.salary-chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.salary-chip.ot.active{background:var(--brass2);border-color:var(--brass2);color:#0F1010}
+.salary-chip-rate{font-family:var(--mono);font-size:11px;opacity:.7;margin-left:6px}
+.salary-set-section{padding-bottom:16px;border-bottom:1px solid var(--line2)}.salary-set-section:last-child{border-bottom:0}
+.salary-set-input,.salary-set-row input{padding:8px 12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:16px;min-height:42px}
+.salary-set-input{width:100%;max-width:220px;font-family:var(--disp);font-weight:700;font-size:22px}
+.salary-set-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 42px;gap:8px;margin-bottom:6px}
+.salary-set-row input[type=number]{text-align:right;font-family:var(--disp);font-weight:700;font-size:18px}
+.salary-set-row .del-row-btn{background:transparent;border:1px solid var(--line);color:var(--fog);cursor:pointer;font-size:18px}.salary-set-row .del-row-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.add-row-btn{width:100%;margin-top:6px;min-height:42px;background:transparent;border:1px dashed var(--line);color:var(--mut);font-family:var(--th);font-size:14px;cursor:pointer}.add-row-btn:hover{border-color:var(--brass);color:var(--brass)}
+input::placeholder{color:var(--fog)}
 
-  .signature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 600px) { .signature-row { grid-template-columns: 1fr; } }
-  .signature-block { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-  .signature-block-title { font-size: 10px; font-weight: 700; color: var(--accent); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; }
-  .signature-canvas-wrap { background: #fff; border: 1px solid var(--border); border-radius: 6px; position: relative; touch-action: none; }
-  .signature-canvas { display: block; width: 100%; height: 100px; cursor: crosshair; border-radius: 6px; touch-action: none; -ms-touch-action: none; user-select: none; }
-  .signature-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #ccc; font-size: 11px; font-family: var(--mono); pointer-events: none; user-select: none; }
-  .signature-canvas-wrap.has-ink .signature-hint { display: none; }
-  .signature-actions { display: flex; gap: 6px; align-items: center; }
-  .signature-actions button { background: var(--tag-bg); border: 1px solid var(--border); color: var(--text2); padding: 4px 10px; border-radius: 4px; font-size: 11px; cursor: pointer; font-family: var(--mono); }
-  .signature-actions button:hover { border-color: var(--accent); color: var(--accent); }
-  .signature-name { font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); font-family: var(--font); }
-  .signature-role { font-size: 10px; color: var(--text3); font-family: var(--mono); }
+/* toast */
+.toast-container{position:fixed;bottom:calc(20px + var(--safe-bottom));right:20px;z-index:300;display:grid;gap:8px;pointer-events:none}
+.toast{background:var(--steel);color:#ECEAE5;border-left:3px solid var(--brass2);padding:12px 16px;font-size:14px;max-width:320px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.toast.success{border-left-color:#7DBF8E}.toast.error{border-left-color:#E07A66}
 
-  @media print {
-    @page { margin: 14mm 16mm; }
-    body { background: white; color: black; }
-    .topbar, .company-footer, .modal-overlay, .toast-container, .gen-btn, .ghost-btn,
-    .salary-toolbar, .signature-actions, .signature-hint, .no-print,
-    .panel-title, .panel-desc, .salary-calendar { display: none !important; }
-    .form-panel { padding: 0; max-width: none; }
-    .section-card:has(#sigSalaryEmployee) { background: transparent !important; border: none !important; padding: 0 !important; page-break-inside: avoid; }
-    .section-card:has(#sigSalaryEmployee) .section-card-title { display: none !important; }
-    .signature-row:has(#sigSalaryEmployee) { display: block !important; max-width: 220px; margin: 16px 0 0 auto; }
-    .signature-block:has(#sigSalaryEmployee) { background: white !important; border: 1px solid #bbb !important; border-radius: 10px !important; padding: 12px 16px 10px !important; text-align: center; }
-    .signature-block:has(#sigSalaryEmployee) .signature-canvas-wrap { border: none !important; height: 60px; margin-bottom: 6px; }
-    .signature-block:has(#sigSalaryEmployee) .signature-canvas { height: 60px !important; }
-    .signature-block:has(#sigSalaryEmployee) .signature-block-title,
-    .signature-block:has(#sigSalaryEmployee) .signature-role { display: none !important; }
-    .signature-block:has(#sigSalaryEmployee) .signature-name { border: none !important; border-top: 1px solid #ccc !important; padding: 6px 0 0 !important; font-size: 12px; text-align: center; color: #000; font-weight: 600; background: transparent !important; }
-    /* Print-only company header for salary PDF */
-    .salary-print-header { display: flex !important; align-items: center; gap: 14px;
-      border-bottom: 1px solid #888; padding-bottom: 12px; margin-bottom: 18px; }
-    .salary-print-logo { width: 80px; height: 80px; object-fit: cover; flex-shrink: 0; border-radius: 50%; }
-    .salary-print-info { flex: 1; }
-    .salary-print-title { font-size: 20px; font-weight: 800; color: #111; letter-spacing: 0.3px; }
-    .salary-print-sub { font-size: 11px; color: #666; font-family: 'IBM Plex Mono', monospace; margin-top: 3px; letter-spacing: 1.5px; text-transform: uppercase; }
-    .salary-print-period { font-size: 14px; font-weight: 700; color: #222; margin-top: 7px; }
-    .salary-calendar { background: white; border: 1px solid #999; color: black; padding: 4px; }
-    .salary-cal-weekdays > div { color: #333; }
-    .salary-day { background: #fafafa; border-color: #ccc; color: black; min-height: 50px; }
-    .salary-day.empty { background: transparent; }
-    .salary-day.has-entry { background: #fff8e7; border: 1px solid #ddc488; }
-    .salary-day-num { color: black; }
-    .salary-day-tag { color: black !important; background: #eee !important; }
-    .salary-day-ot { background: #c0392b !important; color: #fff !important; }
-    .salary-summary { background: white; border: 1px solid #ccc; border-radius: 10px; color: black; page-break-inside: avoid; padding: 20px 24px; margin-bottom: 20px; }
-    .salary-summary-title { color: #111; font-size: 15px; font-weight: 700; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; gap: 8px; letter-spacing: 0; }
-    .salary-summary-group { margin-bottom: 0; padding: 11px 0; border-bottom: 1px dashed #bbb; }
-    .salary-summary-group:first-child { padding-top: 0; }
-    .salary-summary-group:last-child { border-bottom: none; padding-bottom: 4px; }
-    /* Section header row (first row in each group) — bold */
-    .salary-summary-group > .salary-summary-row:first-child > span:first-child { font-weight: 700; font-size: 14px; }
-    .salary-summary-grand { color: #111; font-size: 28px; font-weight: 800; padding-top: 20px; border-top: 2px solid #d97706; margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; letter-spacing: -0.5px; }
-    .salary-summary-grand span:first-child { font-size: 22px; font-weight: 700; }
-    .salary-summary-grand span:last-child { font-size: 34px; font-weight: 800; font-family: 'IBM Plex Mono', monospace; letter-spacing: -1px; }
-    .salary-summary-row { color: black; display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 13px; }
-    .salary-summary-row.indent { padding-left: 20px; font-size: 12px; color: #555; }
-    .salary-summary-row.income span:last-child { color: #16a34a; font-weight: 600; }
-    .salary-summary-row.deduction span:last-child { color: #dc2626; font-weight: 600; }
-    .salary-summary-row span:first-child { flex: 1; }
-    .salary-summary-row span:last-child { text-align: right; min-width: 90px; font-family: 'IBM Plex Mono', monospace; }
-    .signature-block { background: white; border: 1px solid #999; color: black; page-break-inside: avoid; }
-    .signature-canvas-wrap { background: white; }
-    .salary-summary-group { border-top: none !important; margin-top: 0 !important; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  }
+.salary-print-header{display:none}
+@media(max-width:600px){.hbar{height:64px}.logo img{width:42px;height:42px}.logo .bn b{font-size:21px;letter-spacing:.14em}.logo .bn small{font-size:7.6px;letter-spacing:.04em}.ibtn .lbl{display:none}.hero{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* print: clean white slip */
+@media print{
+ @page{margin:14mm 16mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;color:#000}
+ header,.hero,.sbar,.acts,footer,.modal-overlay,.toast-container,.ctool,.salary-calendar,.sect,.signature-actions,.signature-hint,.no-print,.card:before,.card:after{display:none!important}
+ main{padding:0;max-width:none}
+ .two{display:block}
+ .card{background:#fff;border:1px solid #bbb;padding:20px 24px}
+ .salary-print-header{display:flex!important;align-items:center;gap:14px;border-bottom:2px solid #B08A45;padding-bottom:12px;margin-bottom:18px}
+ .salary-print-logo{width:80px;height:80px;border-radius:50%;object-fit:cover}
+ .salary-print-title{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:.12em;color:#111;text-transform:uppercase}
+ .salary-print-sub{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#666}
+ .salary-print-period{font-family:var(--th);font-weight:600;font-size:15px;margin-top:6px;color:#111}
+ .salary-summary-row,.salary-summary-title{color:#111}.salary-summary-row.indent{color:#555}
+ .salary-summary-row.income span:last-child{color:#2E6B3E}.salary-summary-row.deduction span:last-child{color:#A3362A}
+ .salary-summary-grand{background:#fff!important;box-shadow:none;color:#111;border-top:2px solid #B08A45;margin:14px 0 0;padding:16px 0 0}
+ .salary-summary-grand span:last-child{color:#111}
+ .sigcard{border:0!important;padding:0!important;margin-top:16px;page-break-inside:avoid}
+ .sigcard .kick2,.sigcard .signature-block-title,.sigcard .signature-role{display:none!important}
+ .sigcard .signature-block{max-width:230px;margin-left:auto;border:1px solid #bbb;padding:10px 14px;text-align:center}
+ .sigcard .signature-canvas-wrap{border:0}.sigcard .signature-canvas{height:64px!important}
+ .sigcard .signature-name{border:0;border-top:1px solid #ccc;background:transparent;text-align:center;font-size:12px;font-weight:600;min-height:0;padding:6px 0 0;color:#000}
+}
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <img class="logo-icon" src="logo.jpg" alt="Crystal">
-  <div class="app-title">
-    <div class="t1">Salary Tracker (เงินเดือนของเรา)</div>
-    <div class="t2">CRYSTAL ENGINEERING CORPORATION</div>
+<header><div class="hbar">
+  <a class="logo" href="#"><img src="logo.jpg" alt="Crystal Engineering Corporation"><span class="bn"><b>CRYSTAL</b><small>ENGINEERING CORPORATION LIMITED</small></span></a>
+  <div class="tools">
+    <button class="ibtn" onclick="openSalarySettings()" aria-label="ตั้งค่า Salary Tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">ตั้งค่า</span></button>
+    <button class="ibtn" id="themeBtn" onclick="toggleTheme()" aria-label="สลับธีม"></button>
   </div>
-  <button class="icon-btn" onclick="openSalarySettings()" title="ตั้งค่า Salary Tracker">⚙️ <span class="lbl">ตั้งค่า</span></button>
-</header>
+</div></header>
 
-<main class="form-panel">
-
-  <!-- Print-only company header -->
-  <div class="salary-print-header">
-    <img class="salary-print-logo" src="logo.jpg" alt="Crystal Engineering Corporation">
-    <div class="salary-print-info">
-      <div class="salary-print-title">Crystal Engineering Corporation</div>
-      <div class="salary-print-sub">SALARY STATEMENT / สลิปเงินเดือน</div>
-      <div class="salary-print-period" id="salaryPrintPeriod">—</div>
-    </div>
+<section class="hero">
+  <span class="cross" style="left:8%;top:38%"></span><span class="cross" style="right:14%;top:20%"></span>
+  <div class="hin">
+    <div class="over">Personal payroll · ปฏิทินไซต์งาน · OT · ค่าเดินทาง</div>
+    <h1>Salary<br><em>Tracker</em></h1>
+    <div class="thsub">เงินเดือนของเรา</div>
+    <div class="dim"><i></i><span id="dimT">รวมสุทธิประจำเดือน</span><i></i></div>
+    <div class="hnet">ยอดสุทธิเดือนนี้ (บาท)<b id="heroNet">0</b></div>
   </div>
+</section>
+<div class="sbar steelbox">
+  <div><div class="l">เดือน</div><div class="v" id="sbMonth">–</div></div>
+  <div><div class="l">วันออกไซต์</div><div class="v" id="sbDays">–</div></div>
+  <div><div class="l">วัน OT</div><div class="v" id="sbOt">–</div></div>
+  <div><div class="l">รวมสุทธิ</div><div class="v n" id="sbNet">–</div></div>
+  <button onclick="openSalarySettings()">⚙ ตั้งค่าเงินเดือน</button>
+</div>
 
-  <div>
-    <div class="panel-title">💰 บันทึกเงินเดือน</div>
-    <div class="panel-desc">คลิกที่วันในปฏิทินเพื่อเลือกไซต์ที่ไป ระบบจะคำนวณเงินเดือนให้อัตโนมัติ</div>
-  </div>
-
-  <div class="salary-toolbar">
-    <button class="ghost-btn" onclick="salaryNavMonth(-1)" aria-label="เดือนก่อน">‹</button>
+<main>
+  <div class="sect"><small>01 — ปฏิทิน</small><h2>บันทึกรายวัน</h2></div>
+  <div class="ctool">
+    <button onclick="salaryNavMonth(-1)" aria-label="เดือนก่อน">‹</button>
     <div class="salary-month-label" id="salaryMonthLabel">—</div>
-    <button class="ghost-btn" onclick="salaryNavMonth(1)" aria-label="เดือนถัดไป">›</button>
-    <button class="ghost-btn" onclick="salaryGoToday()">📅 วันนี้</button>
-    <button class="ghost-btn" onclick="openSalarySettings()">⚙️ ตั้งค่า</button>
+    <button onclick="salaryNavMonth(1)" aria-label="เดือนถัดไป">›</button>
+    <button onclick="salaryGoToday()">วันนี้</button>
   </div>
-
   <div class="salary-calendar">
-    <div class="salary-cal-weekdays">
-      <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
-    </div>
+    <div class="salary-cal-weekdays"><div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div></div>
     <div class="salary-cal-grid" id="salaryCalGrid"></div>
   </div>
 
-  <div class="salary-summary">
-    <div class="salary-summary-title">📊 <span id="salarySummaryMonthLabel">สรุปเดือน</span></div>
-    <div id="salarySummaryBody"></div>
-    <div class="salary-summary-grand"><span>รวมสุทธิ</span><span id="salaryGrandTotal">0</span></div>
+  <div class="sect"><small>02 — สรุป</small><h2>สรุปเดือน</h2></div>
+  <div class="salary-print-header">
+    <img class="salary-print-logo" src="logo.jpg" alt="Crystal Engineering Corporation">
+    <div><div class="salary-print-title">Crystal Engineering</div><div class="salary-print-sub">SALARY STATEMENT / สลิปเงินเดือน</div><div class="salary-print-period" id="salaryPrintPeriod">—</div></div>
   </div>
-
-  <div class="section-card">
-    <div class="section-card-title">✍️ ลายเซ็นผู้รับเงินเดือน</div>
-    <div class="signature-row" style="grid-template-columns: 1fr">
+  <div class="two">
+    <div class="card salary-summary">
+      <div class="kick2">Summary</div>
+      <div class="salary-summary-title"><span id="salarySummaryMonthLabel">สรุปเดือน</span></div>
+      <div id="salarySummaryBody"></div>
+      <div class="salary-summary-grand"><span>รวมสุทธิ</span><span id="salaryGrandTotal">0</span></div>
+    </div>
+    <div class="card sigcard">
+      <div class="kick2">ลายเซ็นผู้รับเงินเดือน</div>
       <div class="signature-block">
-        <div class="signature-block-title">ผู้รับเงินเดือน</div>
+        <div class="signature-block-title">Signed by employee</div>
         <div class="signature-canvas-wrap" data-sig-id="sigSalaryEmployee">
           <canvas class="signature-canvas" id="sigSalaryEmployee"></canvas>
           <div class="signature-hint">เซ็นที่นี่</div>
         </div>
-        <div class="signature-actions">
-          <button type="button" onclick="clearSignature('sigSalaryEmployee')">🗑 ล้าง</button>
-          <span class="signature-role">(Employee)</span>
-        </div>
+        <div class="signature-actions"><button type="button" class="btn ghost sm" onclick="clearSignature('sigSalaryEmployee')">ล้างลายเซ็น</button><span class="signature-role">(Employee)</span></div>
         <input class="signature-name" id="sigSalaryEmployee_name" placeholder="ชื่อ-นามสกุล">
+      </div>
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn" onclick="exportSalaryPDF()">ส่งออก PDF</button>
+        <button class="btn ghost" onclick="clearSalaryMonth()">ล้างเดือนนี้</button>
       </div>
     </div>
   </div>
 
-  <div class="no-print" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <button class="gen-btn" onclick="exportSalaryPDF()">📄 ส่งออก PDF</button>
-    <button class="ghost-btn" onclick="clearSalaryMonth()">🗑 ล้างเดือนนี้</button>
-  </div>
+  <div class="sect"><small>03 — ทางลัด</small><h2>ทางลัด</h2></div>
 </main>
-
-<footer class="company-footer">
-  <div class="th-name">บริษัท คริสตัล เอ็นจิเนียริ่ง คอร์ปอเรชั่น จำกัด</div>
-  <div class="en-name">CRYSTAL ENGINEERING CORPORATION LIMITED</div>
+<div class="acts">
+  <button class="act" onclick="salaryGoToday();openSalaryDayModal(new Date().getDate())"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="30"/><path d="M7 18h34M15 6v8M33 6v8M20 29h8M24 25v8"/></svg><b>บันทึกวันนี้</b><span>เลือกไซต์และ OT ของวันนี้</span></button>
+  <button class="act" onclick="openSalarySettings()"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M11 37l4-4M33 15l4-4"/></svg><b>ตั้งค่า</b><span>เงินเดือนหลัก ไซต์ อัตรา OT รายได้ รายหัก</span></button>
+  <button class="act" onclick="exportSalaryPDF()"><svg viewBox="0 0 48 48"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 26h14M18 32h14M18 20h6"/></svg><b>ส่งออก PDF</b><span>สลิปเงินเดือนพร้อมลายเซ็น</span></button>
+  <button class="act" onclick="salaryNavMonth(-1)"><svg viewBox="0 0 48 48"><path d="M30 10 16 24l14 14"/><path d="M8 42h32"/></svg><b>เดือนก่อน</b><span>ย้อนดูยอดเดือนที่แล้ว</span></button>
+</div>
+<footer>
+  <img src="logo.jpg" alt="">
+  <div class="fl"><b>CRYSTAL</b><small>ENGINEERING CORPORATION LIMITED</small></div>
+  <div class="ln">บริษัท คริสตัล เอ็นจิเนียริ่ง คอร์ปอเรชั่น จำกัด · Salary Tracker (เงินเดือนของเรา) · Delivering value at your demand</div>
 </footer>
 
 <!-- Day editor modal -->
 <div class="modal-overlay" id="salaryDayModal" role="dialog" aria-labelledby="salaryDayTitle">
-  <div class="modal" style="max-width:520px">
-    <div class="modal-header">
-      <h3 class="modal-title" id="salaryDayTitle">วันที่ —</h3>
-      <button class="modal-close" onclick="closeSalaryDayModal()" aria-label="ปิด">×</button>
-    </div>
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header"><h3 class="modal-title" id="salaryDayTitle">วันที่ —</h3><button class="modal-close" onclick="closeSalaryDayModal()" aria-label="ปิด">×</button></div>
     <div class="modal-body">
-      <div class="salary-modal-section">
-        <label class="salary-modal-label">📍 ไปที่ไหนวันนี้?</label>
-        <div class="salary-site-chips" id="salaryDaySiteChips"></div>
-      </div>
-      <div class="salary-modal-section">
-        <label class="salary-modal-label">⏰ OT วันนี้?</label>
-        <div class="salary-ot-chips" id="salaryDayOtChips"></div>
-      </div>
+      <div class="salary-modal-section"><label class="salary-modal-label">ไปที่ไหนวันนี้?</label><div class="salary-site-chips" id="salaryDaySiteChips"></div></div>
+      <div class="salary-modal-section"><label class="salary-modal-label">OT วันนี้?</label><div class="salary-ot-chips" id="salaryDayOtChips"></div></div>
     </div>
     <div class="modal-footer">
-      <button class="gen-btn" onclick="saveSalaryDay()">💾 บันทึก</button>
-      <button class="ghost-btn" onclick="clearSalaryDay()">🗑 ล้างวันนี้</button>
-      <button class="ghost-btn" onclick="closeSalaryDayModal()">ยกเลิก</button>
+      <button class="btn ghost" onclick="clearSalaryDay()">ล้างวันนี้</button>
+      <button class="btn ghost" onclick="closeSalaryDayModal()">ยกเลิก</button>
+      <button class="btn" onclick="saveSalaryDay()">บันทึก</button>
     </div>
   </div>
 </div>
@@ -312,40 +314,18 @@
 <!-- Settings modal -->
 <div class="modal-overlay" id="salarySettingsModal" role="dialog" aria-labelledby="salarySettingsTitle">
   <div class="modal" style="max-width:720px">
-    <div class="modal-header">
-      <h3 class="modal-title" id="salarySettingsTitle">⚙️ ตั้งค่า Salary Tracker</h3>
-      <button class="modal-close" onclick="closeSalarySettings()" aria-label="ปิด">×</button>
-    </div>
+    <div class="modal-header"><h3 class="modal-title" id="salarySettingsTitle">ตั้งค่า Salary Tracker</h3><button class="modal-close" onclick="closeSalarySettings()" aria-label="ปิด">×</button></div>
     <div class="modal-body">
-      <div class="salary-set-section">
-        <div class="salary-set-title">💵 เงินเดือนหลัก</div>
-        <input id="salarySetBase" type="number" step="0.01" placeholder="19500" class="salary-set-input">
-      </div>
-      <div class="salary-set-section">
-        <div class="salary-set-title">📍 ไซต์งาน / ค่าเดินทาง</div>
-        <div id="salarySetSites"></div>
-        <button class="add-row-btn" onclick="addSalarySite()">+ เพิ่มไซต์</button>
-      </div>
-      <div class="salary-set-section">
-        <div class="salary-set-title">⏰ อัตรา OT</div>
-        <div id="salarySetOtRates"></div>
-        <button class="add-row-btn" onclick="addSalaryOtRate()">+ เพิ่มอัตรา OT</button>
-      </div>
-      <div class="salary-set-section">
-        <div class="salary-set-title">➕ รายได้พิเศษ (auto ทุกเดือน)</div>
-        <div id="salarySetExtras"></div>
-        <button class="add-row-btn" onclick="addSalaryExtra()">+ เพิ่มรายได้</button>
-      </div>
-      <div class="salary-set-section">
-        <div class="salary-set-title">➖ รายหัก (auto ทุกเดือน)</div>
-        <div id="salarySetDeductions"></div>
-        <button class="add-row-btn" onclick="addSalaryDeduction()">+ เพิ่มรายหัก</button>
-      </div>
+      <div class="salary-set-section"><div class="salary-set-title">เงินเดือนหลัก (บาท)</div><input id="salarySetBase" type="number" step="0.01" placeholder="19500" class="salary-set-input" inputmode="decimal"></div>
+      <div class="salary-set-section"><div class="salary-set-title">ไซต์งาน / ค่าเดินทางต่อวัน</div><div id="salarySetSites"></div><button class="add-row-btn" onclick="addSalarySite()">+ เพิ่มไซต์</button></div>
+      <div class="salary-set-section"><div class="salary-set-title">อัตรา OT</div><div id="salarySetOtRates"></div><button class="add-row-btn" onclick="addSalaryOtRate()">+ เพิ่มอัตรา OT</button></div>
+      <div class="salary-set-section"><div class="salary-set-title">รายได้พิเศษ (auto ทุกเดือน)</div><div id="salarySetExtras"></div><button class="add-row-btn" onclick="addSalaryExtra()">+ เพิ่มรายได้</button></div>
+      <div class="salary-set-section"><div class="salary-set-title">รายหัก (auto ทุกเดือน)</div><div id="salarySetDeductions"></div><button class="add-row-btn" onclick="addSalaryDeduction()">+ เพิ่มรายหัก</button></div>
     </div>
     <div class="modal-footer">
-      <button class="gen-btn" onclick="saveSalarySettings()">💾 บันทึกตั้งค่า</button>
-      <button class="ghost-btn" onclick="resetSalaryConfigToDefault()">↻ คืนค่าตัวอย่าง</button>
-      <button class="ghost-btn" onclick="closeSalarySettings()">ยกเลิก</button>
+      <button class="btn ghost" onclick="resetSalaryConfigToDefault()">คืนค่าตัวอย่าง</button>
+      <button class="btn ghost" onclick="closeSalarySettings()">ยกเลิก</button>
+      <button class="btn" onclick="saveSalarySettings()">บันทึกตั้งค่า</button>
     </div>
   </div>
 </div>
@@ -712,6 +692,7 @@ function renderSalaryCalendar() {
     cell.addEventListener('click', () => openSalaryDayModal(d));
     grid.appendChild(cell);
   }
+  while (grid.children.length % 7) { const c = document.createElement('div'); c.className = 'salary-day empty'; grid.appendChild(c); }
   recalcSalaryMonth();
 }
 
@@ -980,6 +961,15 @@ function recalcSalaryMonth() {
 
   body.innerHTML = html;
   document.getElementById('salaryGrandTotal').textContent = _fmtMoney(total);
+  // steel stat bar
+  const _set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const workDays = Object.values(monthData).filter(e => e.sites && e.sites.length).length;
+  let otDays = 0; otCounts.forEach(c => otDays += c);
+  _set('sbMonth', _salaryMonthLabel(year, month));
+  _set('sbDays', workDays + ' วัน');
+  _set('sbOt', otDays + ' วัน');
+  _set('sbNet', '฿' + _fmtMoney(total));
+  _set('heroNet', _fmtMoney(total));
 }
 
 function clearSalaryMonth() {
@@ -1008,7 +998,22 @@ document.addEventListener('keydown', (e) => {
     if (e.target.id === id) (id === 'salaryDayModal' ? closeSalaryDayModal : closeSalarySettings)();
   });
 });
+// theme toggle (light concrete / dark steel)
+function _applyTheme(t) {
+  document.body.classList.toggle('dk', t === 'dk');
+  const b = document.getElementById('themeBtn');
+  if (b) b.innerHTML = t === 'dk'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+}
+function toggleTheme() {
+  const t = document.body.classList.contains('dk') ? 'lt' : 'dk';
+  try { localStorage.setItem('salary_theme', t); } catch (e) {}
+  _applyTheme(t);
+}
 document.addEventListener('DOMContentLoaded', () => {
+  let t = 'lt'; try { t = localStorage.getItem('salary_theme') || 'lt'; } catch (e) {}
+  _applyTheme(t);
   loadSalary();
   setTimeout(setupAllSignaturePads, 50);
 });
