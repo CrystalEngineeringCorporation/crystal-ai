@@ -316,14 +316,14 @@ input::placeholder{color:var(--fog)}
   <div class="modal" style="max-width:720px">
     <div class="modal-header"><h3 class="modal-title" id="salarySettingsTitle">ตั้งค่า Salary Tracker</h3><button class="modal-close" onclick="closeSalarySettings()" aria-label="ปิด">×</button></div>
     <div class="modal-body">
-      <div class="salary-set-section"><div class="salary-set-title">เงินเดือนหลัก (บาท)</div><input id="salarySetBase" type="number" step="0.01" placeholder="19500" class="salary-set-input" inputmode="decimal"></div>
+      <div class="salary-set-section"><div class="salary-set-title">เงินเดือนหลัก (บาท)</div><input id="salarySetBase" type="number" step="0.01" placeholder="0.00" class="salary-set-input" inputmode="decimal"></div>
       <div class="salary-set-section"><div class="salary-set-title">ไซต์งาน / ค่าเดินทางต่อวัน</div><div id="salarySetSites"></div><button class="add-row-btn" onclick="addSalarySite()">+ เพิ่มไซต์</button></div>
       <div class="salary-set-section"><div class="salary-set-title">อัตรา OT</div><div id="salarySetOtRates"></div><button class="add-row-btn" onclick="addSalaryOtRate()">+ เพิ่มอัตรา OT</button></div>
       <div class="salary-set-section"><div class="salary-set-title">รายได้พิเศษ (auto ทุกเดือน)</div><div id="salarySetExtras"></div><button class="add-row-btn" onclick="addSalaryExtra()">+ เพิ่มรายได้</button></div>
       <div class="salary-set-section"><div class="salary-set-title">รายหัก (auto ทุกเดือน)</div><div id="salarySetDeductions"></div><button class="add-row-btn" onclick="addSalaryDeduction()">+ เพิ่มรายหัก</button></div>
     </div>
     <div class="modal-footer">
-      <button class="btn ghost" onclick="resetSalaryConfigToDefault()">คืนค่าตัวอย่าง</button>
+      <button class="btn ghost" onclick="resetSalaryConfigToDefault()">คืนค่าเริ่มต้น (0.00)</button>
       <button class="btn ghost" onclick="closeSalarySettings()">ยกเลิก</button>
       <button class="btn" onclick="saveSalarySettings()">บันทึกตั้งค่า</button>
     </div>
@@ -563,23 +563,23 @@ function setupAllSignaturePads() {
 
 // ---------- Salary Tracker ----------
 const SALARY_DEFAULT_CONFIG = {
-  baseSalary: 19500,
+  baseSalary: 0,
   sites: [
-    { id: 1, name: 'นน', rate: 150 },
-    { id: 2, name: 'มีตติ้ง', rate: 300 },
-    { id: 3, name: 'บางแวก', rate: 250 },
-    { id: 4, name: 'ฮอนด้า', rate: 250 },
-    { id: 5, name: 'ท่ามหาราช', rate: 200 }
+    { id: 1, name: 'นน', rate: 0 },
+    { id: 2, name: 'มีตติ้ง', rate: 0 },
+    { id: 3, name: 'บางแวก', rate: 0 },
+    { id: 4, name: 'ฮอนด้า', rate: 0 },
+    { id: 5, name: 'ท่ามหาราช', rate: 0 }
   ],
   otRates: [
-    { id: 11, label: 'OT ปกติ', rate: 600 },
-    { id: 12, label: 'OT พิเศษ', rate: 1000 }
+    { id: 11, label: 'OT ปกติ', rate: 0 },
+    { id: 12, label: 'OT พิเศษ', rate: 0 }
   ],
   extras: [
-    { id: 21, label: 'เอกสาร', amount: 500 }
+    { id: 21, label: 'เอกสาร', amount: 0 }
   ],
   deductions: [
-    { id: 31, label: 'หักประกันสังคม', amount: 875 }
+    { id: 31, label: 'หักประกันสังคม', amount: 0 }
   ]
 };
 let salaryConfig = deepClone(SALARY_DEFAULT_CONFIG);
@@ -591,7 +591,7 @@ function _salaryGenId() { return ++salaryIdCtr; }
 function _fmtMoney(n) {
   const v = Number(n);
   if (!isFinite(v)) return '0';
-  return v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 function _siteColor(id) {
   const palette = ['#3498db','#27ae60','#e74c3c','#f39c12','#9b59b6','#1abc9c','#e67e22','#34495e','#16a085','#d35400'];
@@ -805,7 +805,7 @@ function clearSalaryDay() {
 // ----- Settings modal -----
 function openSalarySettings() {
   if (!requireSalaryAccess()) return;
-  document.getElementById('salarySetBase').value = salaryConfig.baseSalary || '';
+  document.getElementById('salarySetBase').value = (parseFloat(salaryConfig.baseSalary) || 0).toFixed(2);
   _renderSetList('salarySetSites', salaryConfig.sites, ['name', 'rate'], ['ชื่อไซต์ / Site name', 'อัตรา/วัน']);
   _renderSetList('salarySetOtRates', salaryConfig.otRates, ['label', 'rate'], ['ชื่ออัตรา OT', 'อัตรา/ครั้ง']);
   _renderSetList('salarySetExtras', salaryConfig.extras, ['label', 'amount'], ['ชื่อรายได้', 'จำนวน']);
@@ -827,7 +827,7 @@ function _renderSetList(containerId, items, fields, placeholders) {
       const isNum = f === 'rate' || f === 'amount';
       const type = isNum ? 'number' : 'text';
       const step = isNum ? ' step="0.01"' : '';
-      html += `<input type="${type}"${step} data-field="${f}" value="${escapeHtml(String(item[f] ?? ''))}" placeholder="${escapeHtml(placeholders[i] || '')}">`;
+      html += `<input type="${type}"${step} data-field="${f}" value="${isNum ? (parseFloat(item[f]) || 0).toFixed(2) : escapeHtml(String(item[f] ?? ''))}" placeholder="${escapeHtml(placeholders[i] || '')}">`;
     });
     html += `<button type="button" class="del-row-btn" title="Remove" aria-label="Remove">×</button>`;
     row.innerHTML = html;
@@ -876,11 +876,11 @@ function saveSalarySettings() {
 }
 
 function resetSalaryConfigToDefault() {
-  if (!confirm(currentLang === 'en' ? 'Reset to example config? Current settings will be lost.' : 'คืนค่าตัวอย่าง? การตั้งค่าปัจจุบันจะหายไป')) return;
+  if (!confirm(currentLang === 'en' ? 'Reset to example config? Current settings will be lost.' : 'คืนค่าเริ่มต้น? จำนวนเงินทั้งหมดจะกลับเป็น 0.00 และการตั้งค่าปัจจุบันจะหายไป')) return;
   salaryConfig = deepClone(SALARY_DEFAULT_CONFIG);
   saveSalaryConfig();
   openSalarySettings();
-  toast(currentLang === 'en' ? '✓ Reset to example' : '✓ คืนค่าตัวอย่างแล้ว', 'success');
+  toast(currentLang === 'en' ? '✓ Reset to example' : '✓ คืนค่าเริ่มต้นแล้ว', 'success');
 }
 
 // ----- Summary calculation -----
