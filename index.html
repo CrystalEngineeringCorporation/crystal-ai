@@ -204,7 +204,11 @@ input::placeholder{color:var(--fog)}
  .salary-print-header:after{content:"";position:absolute;left:18%;top:100%;width:26mm;height:16mm;background:linear-gradient(180deg,rgba(130,58,20,.55),rgba(130,58,20,0));clip-path:polygon(8% 0,92% 0,74% 28%,66% 100%,60% 34%,44% 74%,36% 22%,22% 58%);}
  .salary-print-logo{width:24mm;height:24mm;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.2px #D4AE68,0 0 0 3px #0B0B0B}
  .salary-print-title{font-family:var(--disp);font-weight:800;font-size:31pt;line-height:.86;letter-spacing:.08em;color:#ECEAE5;text-transform:uppercase}
+ .salary-print-title{display:inline-flex!important;flex-direction:column}
+ .salary-print-title span,.salary-print-title em{display:block}
  .salary-print-title em{font-style:normal;color:#D4AE68}
+ .salary-print-title small{display:flex;justify-content:space-between;margin-top:1.6mm;padding-top:1.4mm;border-top:.3mm solid rgba(212,174,104,.55);font-family:var(--disp);font-weight:700;font-size:11pt;line-height:1;color:#ECEAE5}
+ .salary-print-title small i{font-style:normal}.salary-print-title small i.sp{width:1.2mm}
  .salary-print-sub{font-family:var(--mono);font-size:7.5pt;letter-spacing:.2em;color:#A9A7A1;margin-top:2mm;text-transform:uppercase}
  .salary-print-period{font-family:var(--th);font-weight:600;font-size:12pt;color:#0F1010;background:linear-gradient(180deg,#D8B676,#A9843F);padding:3mm 4mm;text-align:center;line-height:1.15;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.35)}
  .salary-print-period small{display:block;font-family:var(--mono);font-weight:400;font-size:6.5pt;letter-spacing:.16em;color:#2A2215}
@@ -291,7 +295,7 @@ input::placeholder{color:var(--fog)}
   <div class="sect"><small>02 — สรุป</small><h2>สรุปเดือน</h2></div>
   <div class="salary-print-header">
     <img class="salary-print-logo" src="logo.jpg" alt="Crystal Engineering Corporation">
-    <div><div class="salary-print-title">Crystal<br><em>Engineering</em></div><div class="salary-print-sub">Salary statement · สลิปเงินเดือน</div></div>
+    <div><div class="salary-print-title"><span>Crystal</span><em>Engineering</em><small aria-label="Corporation Limited"><i>C</i><i>O</i><i>R</i><i>P</i><i>O</i><i>R</i><i>A</i><i>T</i><i>I</i><i>O</i><i>N</i><i class="sp"></i><i>L</i><i>I</i><i>M</i><i>I</i><i>T</i><i>E</i><i>D</i></small></div><div class="salary-print-sub">Salary statement · สลิปเงินเดือน</div></div>
     <div class="salary-print-period"><small>PERIOD</small><span id="salaryPrintPeriod">—</span></div>
   </div>
   <div class="print-dim"><i></i><span>Salary Tracker · เงินเดือนของเรา</span><i></i></div>
