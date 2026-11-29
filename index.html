@@ -565,21 +565,21 @@ function setupAllSignaturePads() {
 const SALARY_DEFAULT_CONFIG = {
   baseSalary: 0,
   sites: [
-    { id: 1, name: 'นน', rate: 0 },
-    { id: 2, name: 'มีตติ้ง', rate: 0 },
-    { id: 3, name: 'บางแวก', rate: 0 },
-    { id: 4, name: 'ฮอนด้า', rate: 0 },
-    { id: 5, name: 'ท่ามหาราช', rate: 0 }
+    { id: 1, name: '', rate: 0 },
+    { id: 2, name: '', rate: 0 },
+    { id: 3, name: '', rate: 0 },
+    { id: 4, name: '', rate: 0 },
+    { id: 5, name: '', rate: 0 }
   ],
   otRates: [
-    { id: 11, label: 'OT ปกติ', rate: 0 },
-    { id: 12, label: 'OT พิเศษ', rate: 0 }
+    { id: 11, label: '', rate: 0 },
+    { id: 12, label: '', rate: 0 }
   ],
   extras: [
-    { id: 21, label: 'เอกสาร', amount: 0 }
+    { id: 21, label: '', amount: 0 }
   ],
   deductions: [
-    { id: 31, label: 'หักประกันสังคม', amount: 0 }
+    { id: 31, label: '', amount: 0 }
   ]
 };
 let salaryConfig = deepClone(SALARY_DEFAULT_CONFIG);
@@ -708,10 +708,11 @@ function openSalaryDayModal(day) {
 
   const sc = document.getElementById('salaryDaySiteChips');
   sc.innerHTML = '';
-  if (!salaryConfig.sites.length) {
+  const namedSites = salaryConfig.sites.filter(s => (s.name || '').trim());
+  if (!namedSites.length) {
     sc.innerHTML = `<div style="color:var(--text3);font-size:12px">${currentLang === 'en' ? 'No sites configured. Open ⚙️ Settings to add some.' : 'ยังไม่มีไซต์ที่ตั้งค่าไว้ กด ⚙️ ตั้งค่า เพื่อเพิ่ม'}</div>`;
   } else {
-    salaryConfig.sites.forEach(s => {
+    namedSites.forEach(s => {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'salary-chip' + (entry.sites && entry.sites.includes(s.id) ? ' active' : '');
@@ -730,7 +731,7 @@ function openSalaryDayModal(day) {
   noneChip.dataset.otId = '';
   noneChip.addEventListener('click', () => _selectOtChip(noneChip));
   oc.appendChild(noneChip);
-  salaryConfig.otRates.forEach(o => {
+  salaryConfig.otRates.filter(o => (o.label || '').trim()).forEach(o => {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'salary-chip ot' + (entry.otId === o.id ? ' active' : '');
